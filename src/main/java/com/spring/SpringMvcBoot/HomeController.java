@@ -5,10 +5,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Controller
 public class HomeController {
@@ -70,7 +71,20 @@ public class HomeController {
 //        return "result";
 //    }
 
-    @RequestMapping("/addProgrammer")
+//    @RequestMapping("/addProgrammer")
+//    public String addProgrammer(@ModelAttribute("p1") Programmer p)
+//    {
+//        return "result";
+//    }
+
+    @GetMapping("getProgrammers")
+    public String getProgrammers(Model m){
+        List<Programmer> programmers = Arrays.asList(new Programmer(101, "Navin"), new Programmer(102, "Rose"));
+        m.addAttribute("result",programmers);
+        return "showProgrammers";
+    }
+
+    @PostMapping(value = "/addProgrammer")
     public String addProgrammer(@ModelAttribute("p1") Programmer p)
     {
         return "result";
